@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: Microservice-3-Gateway
+  config:
+    import: "configserver:http://localhost:8880"
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0   # capture all traces (adjust in prod)
+  otlp:
+    tracing:
+      endpoint: http://localhost:4317
+otel:
+  exporter:
+      otlp:
+        endpoint: http://localhost:4317
+  logs:
+    exporter: otlp
+    endpoint: http://localhost:4318
+logging:
+  level:    
+    io.opentelemetry: DEBUG

@@ -1,0 +1,18 @@
+# src/main/resources/application.yml  (Config Server's own config)
+server:
+  port: 8880
+
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/payalb/microservice3-configserver.git
+          # If your config files are in a subfolder:
+          # search-paths: config
+          clone-on-start: true
+          # For private repos:
+          # username: your-username
+          # password: your-token

@@ -1,0 +1,18 @@
+<Configuration status="DEBUG">
+    <Appenders>
+        <!-- OpenTelemetry appender -->
+        <Otlp name="OtlpAppender" endpoint="http://localhost:4318">
+            <BatchSize>50</BatchSize>
+        </Otlp>
+        
+        <Console name="console" target="SYSTEM_OUT">
+            <JsonLayout compact="true" eventEol="true"  />
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Root level="INFO">
+            <AppenderRef ref="OtlpAppender"/>
+            <AppenderRef ref="console"/>
+        </Root>
+    </Loggers>
+</Configuration>

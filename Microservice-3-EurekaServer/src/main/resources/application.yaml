@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: Microservice-3-EurekaServer
+  config:
+    import: "configserver:http://localhost:8880"

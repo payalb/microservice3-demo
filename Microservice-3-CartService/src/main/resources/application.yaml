@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: Microservice-3-CartService
+  config:
+    import: "optional:configserver:http://localhost:8880"
+
+logging:
+  level:
+    org:
+      springframework:
+        boot:
+          context:
+            config: TRACE
+    cloud:
+      config: DEBUG
+management:
+  tracing:
+    sampling:
+      probability: 1.0   # capture all traces (adjust in prod)
+  otlp:
+    tracing:
+      endpoint: http://localhost:4317   # where your Splunk OTel Collector runs
